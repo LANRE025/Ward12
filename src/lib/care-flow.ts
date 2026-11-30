@@ -18,13 +18,14 @@ export function validateAiReply(raw: {
   return { conditionId: raw.unsure === true ? null : id, aiSuggestedRoute: route };
 }
 
-/** Ask the AI; on failure or after the timeout, fall back to the coded keyword mapper. */
+/** Use the coded keyword mapper unless an optional AI adapter is provided. */
 export async function understandText(
   text: string,
-  callAi: (text: string) => Promise<{ ok: boolean; conditionId: unknown; unsure: unknown; aiSuggestedRoute: unknown }>,
+  callAi?: (text: string) => Promise<{ ok: boolean; conditionId: unknown; unsure: unknown; aiSuggestedRoute: unknown }>,
   timeoutMs = AI_TIMEOUT_MS,
 ): Promise<Understanding> {
   const fallback: Understanding = { conditionId: mapTextToCondition(text), aiSuggestedRoute: null };
+  if (!callAi) return fallback;
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
     const timeout = new Promise<null>((resolve) => {

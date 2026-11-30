@@ -37,5 +37,7 @@ Inputs per country are in `estimator.inputs`; `minutes_per_consult` and `hours_p
 - `npm run build` passes with no type errors.
 
 ## Workflow
+- Keep the care page on the existing browser-side keyword mapper without a server AI adapter, so the prototype needs no service credentials or additional dependencies.
+- Keep the supplied routing engine as JavaScript with its companion declaration file, so its unchanged rules have the correct typed interface.
 - One small task at a time. Show a diff summary. Do not rewrite unrelated files.
 - Work on a feature branch. Pull the latest `main` before merging. Lovable syncs `main`, so do not push broken code there.

@@ -1,8 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useRef, useState, type ReactNode } from "react";
 
-import { understandCareText } from "@/lib/care-ai.functions";
 import { directoryService, stopsAfterDangerSigns, understandText, type Understanding } from "@/lib/care-flow";
 import { CONFIG, MESSAGES, decide, type CareRoute, type DecideInput, type DecideResult } from "@/lib/routingEngine.js";
 import { AREAS, DIRECTORY_LABEL, findPlace } from "@/lib/sampleDirectory.js";
@@ -48,7 +46,6 @@ const ROUTE_STYLE: Record<CareRoute, { title: string; card: string }> = {
 type Answers = Omit<DecideInput, "conditionId" | "freeText" | "aiSuggestedRoute">;
 
 function FindCare() {
-  const callAi = useServerFn(understandCareText);
   const [screen, setScreen] = useState<"start" | "questions" | "result">("start");
   const [text, setText] = useState("");
   const [stepIndex, setStepIndex] = useState(0);
@@ -60,7 +57,7 @@ function FindCare() {
 
   const start = () => {
     const t = text.trim();
-    understanding.current = understandText(t, (data) => callAi({ data: { text: data } }));
+    understanding.current = understandText(t);
     setScreen("questions");
   };
 
@@ -152,7 +149,7 @@ function StartScreen({ text, setText, onStart }: { text: string; setText: (t: st
         <p className="text-right text-sm text-muted-foreground">{text.length}/300</p>
         <p className="text-sm font-medium">Do not enter your name or contact details.</p>
         <p className="text-sm text-muted-foreground">
-          Your text is sent to an AI service to help understand it. Do not enter personal details.
+          Your text stays in this page and is not sent to an AI service. Do not enter personal details.
         </p>
       </div>
       <BigButton onClick={onStart} disabled={!text.trim()} primary>
