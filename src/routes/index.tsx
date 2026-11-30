@@ -8,8 +8,6 @@ import {
   Layers,
   Sparkles,
   Pill,
-  BookOpen,
-  Lock,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -66,13 +64,16 @@ function LandingPage() {
         >
           <Card className="relative flex h-full flex-col justify-between overflow-hidden border-border/80 transition-all duration-200 hover:-translate-y-1 hover:border-teal-500/50 hover:shadow-lg dark:hover:shadow-teal-950/20">
             <div className="absolute top-0 right-0 -mr-10 -mt-10 h-36 w-36 rounded-full bg-teal-500/10 blur-2xl group-hover:bg-teal-500/20" />
-            
+
             <CardHeader className="space-y-4 p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-50 text-teal-600 ring-1 ring-teal-500/20 dark:bg-teal-950/50 dark:text-teal-400">
                   <Stethoscope className="h-6 w-6" />
                 </div>
-                <Badge variant="outline" className="border-teal-500/30 text-teal-700 dark:text-teal-300 font-medium">
+                <Badge
+                  variant="outline"
+                  className="border-teal-500/30 text-teal-700 dark:text-teal-300 font-medium"
+                >
                   Patient Pathway
                 </Badge>
               </div>
@@ -83,7 +84,8 @@ function LandingPage() {
                 </CardTitle>
                 <CardDescription className="text-sm leading-relaxed sm:text-base">
                   Guided symptom assessment for users. Determine whether a minor condition can be
-                  managed safely with self-care, a community pharmacy, a clinic, or urgent emergency care.
+                  managed safely with self-care, a community pharmacy, a clinic, or urgent emergency
+                  care.
                 </CardDescription>
               </div>
 
@@ -96,10 +98,6 @@ function LandingPage() {
                 <li className="flex items-center gap-2">
                   <Pill className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" />
                   <span>Integrated local pharmacy & clinic directory finder</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Lock className="h-4 w-4 text-teal-600 dark:text-teal-400 shrink-0" />
-                  <span>Zero-retention privacy: no cookies, storage, or logged text</span>
                 </li>
               </ul>
             </CardHeader>
@@ -120,13 +118,16 @@ function LandingPage() {
         >
           <Card className="relative flex h-full flex-col justify-between overflow-hidden border-border/80 transition-all duration-200 hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-lg dark:hover:shadow-cyan-950/20">
             <div className="absolute top-0 right-0 -mr-10 -mt-10 h-36 w-36 rounded-full bg-cyan-500/10 blur-2xl group-hover:bg-cyan-500/20" />
-            
+
             <CardHeader className="space-y-4 p-6 sm:p-8">
               <div className="flex items-center justify-between">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-cyan-600 ring-1 ring-cyan-500/20 dark:bg-cyan-950/50 dark:text-cyan-400">
                   <BarChart3 className="h-6 w-6" />
                 </div>
-                <Badge variant="outline" className="border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-medium">
+                <Badge
+                  variant="outline"
+                  className="border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-medium"
+                >
                   Health System Planner
                 </Badge>
               </div>
@@ -136,8 +137,9 @@ function LandingPage() {
                   Workforce & Strain Dashboard
                 </CardTitle>
                 <CardDescription className="text-sm leading-relaxed sm:text-base">
-                  Analytics workbench for planners. Compare workforce pressure across 40 countries and model
-                  how pharmacy-first diversion relieves doctor-delivered consultation capacity.
+                  Analytics workbench for planners. Compare workforce pressure across 40 countries
+                  and model how pharmacy-first diversion relieves doctor-delivered consultation
+                  capacity.
                 </CardDescription>
               </div>
 
@@ -153,7 +155,9 @@ function LandingPage() {
                 </li>
                 <li className="flex items-center gap-2">
                   <BarChart3 className="h-4 w-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
-                  <span>Interactive impact estimator with low, central & high scenario presets</span>
+                  <span>
+                    Interactive impact estimator with low, central & high scenario presets
+                  </span>
                 </li>
               </ul>
             </CardHeader>
@@ -166,54 +170,6 @@ function LandingPage() {
             </CardContent>
           </Card>
         </Link>
-      </div>
-
-      {/* Secondary Exploration Links */}
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Link
-          to="/concept"
-          className="group flex items-center justify-between rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-border hover:bg-accent/40"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:text-foreground">
-              <Pill className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-foreground">Supply Chain & Waste Concept</div>
-              <div className="text-xs text-muted-foreground">
-                Near-expiry stock matching to reduce incineration waste & CO₂e
-              </div>
-            </div>
-          </div>
-          <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
-        </Link>
-
-        <Link
-          to="/method"
-          className="group flex items-center justify-between rounded-xl border border-border/70 bg-card p-4 transition-colors hover:border-border hover:bg-accent/40"
-        >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-muted-foreground group-hover:text-foreground">
-              <BookOpen className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="text-sm font-semibold text-foreground">Methodology & Formulas</div>
-              <div className="text-xs text-muted-foreground">
-                Synthetic need-score weights, phase definitions & estimator math
-              </div>
-            </div>
-          </div>
-          <ArrowRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-foreground" />
-        </Link>
-      </div>
-
-      {/* Trust & Transparency Footnote */}
-      <div className="rounded-xl border border-border/60 bg-muted/30 p-4 text-center text-xs text-muted-foreground sm:text-sm">
-        <p>
-          <span className="font-semibold text-foreground">Open prototype access:</span> No sign-in or
-          credentials required. In a real-world deployment, the planner workbench sits behind institutional
-          authentication, while patient triage remains zero-retention and public.
-        </p>
       </div>
     </div>
   );
