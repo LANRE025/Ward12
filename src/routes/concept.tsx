@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { StockImpactEstimator } from "../components/StockImpactEstimator";
+
 export const Route = createFileRoute("/concept")({
   head: () => ({
     meta: [
@@ -7,13 +9,13 @@ export const Route = createFileRoute("/concept")({
       {
         name: "description",
         content:
-          "Concept preview: not a working feature. Affordable near-expiry stock in low-income regions.",
+          "Fictional near-expiry stock concept with an illustrative medication, dollar-savings and disposal-emissions estimator. No stock is offered.",
       },
       { property: "og:title", content: "Concept · Ward12" },
       {
         property: "og:description",
         content:
-          "Concept preview: not a working feature. Affordable near-expiry stock in low-income regions.",
+          "Fictional near-expiry stock concept with an illustrative medication, dollar-savings and disposal-emissions estimator. No stock is offered.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -27,7 +29,7 @@ function Page() {
     <article className="mx-auto max-w-4xl space-y-8 px-4 py-10">
       <header className="space-y-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-warning-foreground">
-          Concept preview: not a working feature
+          Concept preview: no real stock or transactions
         </p>
         <h1 className="text-3xl font-semibold tracking-tight">
           Affordable near-expiry stock in low-income regions
@@ -37,6 +39,8 @@ function Page() {
           offered, nothing can be ordered, and no listing reflects a real product or place.
         </p>
       </header>
+
+      <StockImpactEstimator />
 
       <section aria-labelledby="listings-heading" className="space-y-3">
         <h2 id="listings-heading" className="text-xl font-semibold">
@@ -120,8 +124,8 @@ function Page() {
       </section>
 
       <p className="rounded-md border border-border bg-muted p-4 text-sm text-muted-foreground">
-        This is a static concept preview. Nothing on the page is interactive, and no stock, price or
-        availability is real.
+        This is a concept preview with a fictional scenario estimator. No stock, price or
+        availability is real, and nothing can be ordered.
       </p>
     </article>
   );

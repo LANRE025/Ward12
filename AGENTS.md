@@ -39,5 +39,6 @@ Inputs per country are in `estimator.inputs`; `minutes_per_consult` and `hours_p
 ## Workflow
 - Keep the care page on the existing browser-side keyword mapper without a server AI adapter, so the prototype needs no service credentials or additional dependencies.
 - Keep the supplied routing engine as JavaScript with its companion declaration file, so its unchanged rules have the correct typed interface.
+- Keep the requested concept stock-impact simulator separate from the country estimator, with explicit fictional inputs and tested browser-only formulas; this prevents stock assumptions from changing supplied health-system data or implying measured environmental benefits.
 - One small task at a time. Show a diff summary. Do not rewrite unrelated files.
 - Work on a feature branch. Pull the latest `main` before merging. Lovable syncs `main`, so do not push broken code there.
